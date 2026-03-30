@@ -1,0 +1,291 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.wrap { padding: 1.5rem 0; max-width: 760px; }
+.header { margin-bottom: 2rem; }
+.header h1 { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+.header p { font-size: 14px; color: var(--color-text-secondary); margin-top: 4px; }
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-bottom: 1rem; }
+.card-title { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 13px; color: var(--color-text-secondary); }
+.form-group input, .form-group select, .form-group textarea { font-family: var(--font-sans); font-size: 14px; }
+.form-group textarea { resize: vertical; min-height: 72px; }
+.format-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.format-btn { border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 10px 8px; text-align: center; cursor: pointer; background: var(--color-background-primary); transition: all 0.15s; user-select: none; }
+.format-btn:hover { background: var(--color-background-secondary); }
+.format-btn.active { border: 2px solid #185FA5; background: #E6F1FB; }
+.format-btn .icon { font-size: 16px; display: block; margin-bottom: 4px; }
+.format-btn .label { font-size: 12px; color: var(--color-text-primary); font-weight: 500; }
+.format-btn .sublabel { font-size: 11px; color: var(--color-text-secondary); }
+.qty-row { display: flex; align-items: center; gap: 12px; }
+.qty-row label { font-size: 14px; color: var(--color-text-secondary); }
+.qty-controls { display: flex; align-items: center; gap: 8px; }
+.qty-btn { width: 28px; height: 28px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); background: var(--color-background-primary); cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; color: var(--color-text-primary); }
+.qty-btn:hover { background: var(--color-background-secondary); }
+.qty-val { font-size: 16px; font-weight: 500; min-width: 24px; text-align: center; color: var(--color-text-primary); }
+.gen-btn { width: 100%; padding: 14px; background: #185FA5; color: white; border: none; border-radius: var(--border-radius-lg); font-size: 15px; font-weight: 500; cursor: pointer; font-family: var(--font-sans); transition: all 0.15s; margin-top: 8px; }
+.gen-btn:hover { background: #0C447C; }
+.gen-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.results { margin-top: 1.5rem; }
+.post-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); margin-bottom: 1rem; overflow: hidden; }
+.post-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 0.5px solid var(--color-border-tertiary); background: var(--color-background-secondary); }
+.post-num { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); }
+.post-format-badge { font-size: 11px; padding: 3px 10px; border-radius: 999px; background: #E6F1FB; color: #185FA5; font-weight: 500; }
+.post-body { padding: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.post-section-title { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+.post-caption { font-size: 14px; color: var(--color-text-primary); line-height: 1.6; white-space: pre-wrap; }
+.visual-box { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px; font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+.hashtags { font-size: 13px; color: #185FA5; line-height: 1.8; }
+.post-footer { padding: 10px 16px; border-top: 0.5px solid var(--color-border-tertiary); display: flex; gap: 8px; }
+.copy-btn { font-size: 12px; padding: 6px 12px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); background: transparent; cursor: pointer; font-family: var(--font-sans); color: var(--color-text-secondary); }
+.copy-btn:hover { background: var(--color-background-secondary); }
+.loading-post { padding: 32px 16px; text-align: center; color: var(--color-text-secondary); font-size: 14px; }
+.dot-anim span { animation: blink 1.2s infinite; font-size: 18px; }
+.dot-anim span:nth-child(2) { animation-delay: 0.2s; }
+.dot-anim span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink { 0%,80%,100%{opacity:0} 40%{opacity:1} }
+.section-full { grid-column: 1 / -1; }
+.error-msg { color: #A32D2D; font-size: 13px; padding: 12px 16px; background: #FCEBEB; border-radius: var(--border-radius-md); margin-top: 8px; }
+.progress-bar-wrap { height: 3px; background: var(--color-border-tertiary); border-radius: 2px; margin-top: 12px; overflow: hidden; }
+.progress-bar { height: 100%; background: #185FA5; border-radius: 2px; transition: width 0.3s; }
+</style>
+
+<div class="wrap">
+  <div class="header">
+    <h1>Generador de posteos — Agencia Nexus</h1>
+    <p>Completá el brief y generá tu batch de posteos listos para publicar</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Brief de contenido</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Servicio o tema principal</label>
+        <input type="text" id="topic" placeholder="Ej: web profesional, funnel automatizado..." />
+      </div>
+      <div class="form-group">
+        <label>Público objetivo</label>
+        <input type="text" id="audience" placeholder="Ej: emprendedores, coaches, locales..." />
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:12px">
+      <label>Objetivo de los posteos</label>
+      <select id="goal">
+        <option value="generar_leads">Generar leads / consultas</option>
+        <option value="educar">Educar sobre el servicio</option>
+        <option value="credibilidad">Mostrar credibilidad / casos de éxito</option>
+        <option value="engagement">Generar interacción (preguntas, respuestas)</option>
+        <option value="venta">Llamada directa a la acción / venta</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Contexto adicional (opcional)</label>
+      <textarea id="context" placeholder="Ej: lanzamos un nuevo servicio, hay una promo, queremos destacar el proceso de 3 pasos..."></textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Formato de posteos</div>
+    <div class="format-grid" id="format-grid">
+      <div class="format-btn active" data-format="carrusel">
+        <span class="icon">▤</span>
+        <span class="label">Carrusel</span>
+        <span class="sublabel">Multi-slide educativo</span>
+      </div>
+      <div class="format-btn" data-format="reels">
+        <span class="icon">▶</span>
+        <span class="label">Reels / video</span>
+        <span class="sublabel">Guión + idea visual</span>
+      </div>
+      <div class="format-btn" data-format="imagen">
+        <span class="icon">◻</span>
+        <span class="label">Imagen estática</span>
+        <span class="sublabel">Post clásico</span>
+      </div>
+    </div>
+    <div class="qty-row">
+      <label>Cantidad de posteos:</label>
+      <div class="qty-controls">
+        <button class="qty-btn" id="qty-down">−</button>
+        <span class="qty-val" id="qty-val">5</span>
+        <button class="qty-btn" id="qty-up">+</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="gen-btn" id="gen-btn" onclick="generatePosts()">Generar posteos ↗</button>
+
+  <div class="results" id="results"></div>
+</div>
+
+<script>
+let qty = 5;
+let selectedFormat = 'carrusel';
+
+document.getElementById('qty-down').onclick = () => {
+  if (qty > 1) { qty--; document.getElementById('qty-val').textContent = qty; }
+};
+document.getElementById('qty-up').onclick = () => {
+  if (qty < 10) { qty++; document.getElementById('qty-val').textContent = qty; }
+};
+
+document.querySelectorAll('.format-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.format-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedFormat = btn.dataset.format;
+  };
+});
+
+async function generatePosts() {
+  const topic = document.getElementById('topic').value.trim();
+  const audience = document.getElementById('audience').value.trim();
+  const goal = document.getElementById('goal').value;
+  const context = document.getElementById('context').value.trim();
+
+  if (!topic || !audience) {
+    document.getElementById('results').innerHTML = '<div class="error-msg">Completá al menos el tema y el público objetivo para continuar.</div>';
+    return;
+  }
+
+  const btn = document.getElementById('gen-btn');
+  btn.disabled = true;
+  btn.textContent = 'Generando...';
+
+  const resultsEl = document.getElementById('results');
+  resultsEl.innerHTML = '';
+
+  const formatLabels = { carrusel: 'Carrusel', reels: 'Reels / video', imagen: 'Imagen estática' };
+  const goalLabels = {
+    generar_leads: 'generar leads y consultas',
+    educar: 'educar sobre el servicio',
+    credibilidad: 'mostrar credibilidad',
+    engagement: 'generar interacción y comentarios',
+    venta: 'llamar directamente a la acción'
+  };
+
+  const prompt = `Sos el social media manager de Agencia Nexus, una agencia argentina que ayuda a negocios a tener presencia profesional online. Sus servicios son: web profesional, formulario automatizado que captura leads y envía un ebook automáticamente, y un sistema de diagnóstico para filtrar clientes potenciales.
+
+Generá exactamente ${qty} ideas de posteos para Instagram en formato ${formatLabels[selectedFormat]}.
+
+Brief:
+- Tema/servicio: ${topic}
+- Público objetivo: ${audience}
+- Objetivo: ${goalLabels[goal]}
+${context ? `- Contexto extra: ${context}` : ''}
+
+Tono: español argentino informal (vos, che), directo, profesional pero cercano. Sin emojis exagerados. Sin frases genéricas como "¡Impulsa tu negocio!".
+
+Respondé SOLO con un JSON válido, sin texto antes ni después, sin backticks markdown. El JSON debe tener esta estructura exacta:
+{
+  "posts": [
+    {
+      "titulo": "título corto del posteo",
+      "caption": "caption completo listo para copiar y pegar en Instagram, con saltos de línea naturales",
+      "idea_visual": "descripción detallada de qué mostrar visualmente (colores, texto en pantalla, escena, etc.)",
+      "hashtags": ["hashtag1", "hashtag2", "hashtag3", "hashtag4", "hashtag5"]
+    }
+  ]
+}`;
+
+  const placeholders = [];
+  for (let i = 0; i < qty; i++) {
+    const ph = document.createElement('div');
+    ph.className = 'post-card';
+    ph.id = `post-ph-${i}`;
+    ph.innerHTML = `<div class="post-header"><span class="post-num">Posteo ${i+1} de ${qty}</span><span class="post-format-badge">${formatLabels[selectedFormat]}</span></div><div class="loading-post"><div class="dot-anim"><span>·</span><span>·</span><span>·</span></div><p style="margin-top:8px;font-size:13px">Generando...</p></div>`;
+    resultsEl.appendChild(ph);
+    placeholders.push(ph);
+  }
+
+  const progressWrap = document.createElement('div');
+  progressWrap.className = 'progress-bar-wrap';
+  progressWrap.innerHTML = '<div class="progress-bar" id="prog" style="width:10%"></div>';
+  resultsEl.insertBefore(progressWrap, placeholders[0]);
+
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+
+    document.getElementById('prog').style.width = '70%';
+
+    const data = await response.json();
+    const text = data.content.map(i => i.text || '').join('');
+    const clean = text.replace(/```json|```/g, '').trim();
+    const parsed = JSON.parse(clean);
+    document.getElementById('prog').style.width = '100%';
+
+    setTimeout(() => progressWrap.remove(), 400);
+
+    parsed.posts.forEach((post, i) => {
+      const ph = placeholders[i];
+      if (!ph) return;
+      const hashtags = post.hashtags.map(h => (h.startsWith('#') ? h : '#' + h)).join(' ');
+      ph.innerHTML = `
+        <div class="post-header">
+          <span class="post-num">${post.titulo}</span>
+          <span class="post-format-badge">${formatLabels[selectedFormat]}</span>
+        </div>
+        <div class="post-body">
+          <div>
+            <div class="post-section-title">Caption</div>
+            <div class="post-caption" id="caption-${i}">${post.caption}</div>
+          </div>
+          <div>
+            <div class="post-section-title">Idea visual</div>
+            <div class="visual-box">${post.idea_visual}</div>
+          </div>
+          <div class="section-full">
+            <div class="post-section-title">Hashtags</div>
+            <div class="hashtags" id="tags-${i}">${hashtags}</div>
+          </div>
+        </div>
+        <div class="post-footer">
+          <button class="copy-btn" onclick="copyText('caption-${i}', this)">Copiar caption</button>
+          <button class="copy-btn" onclick="copyText('tags-${i}', this)">Copiar hashtags</button>
+          <button class="copy-btn" onclick="copyAll(${i}, this)">Copiar todo</button>
+        </div>`;
+    });
+
+  } catch (err) {
+    progressWrap.remove();
+    placeholders.forEach(ph => {
+      ph.innerHTML = `<div class="error-msg" style="margin:12px">Error al generar el posteo. Intentá de nuevo.</div>`;
+    });
+    console.error(err);
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Generar posteos ↗';
+}
+
+function copyText(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  navigator.clipboard.writeText(el.textContent).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = '¡Copiado!';
+    setTimeout(() => btn.textContent = orig, 1500);
+  });
+}
+
+function copyAll(i, btn) {
+  const caption = document.getElementById('caption-' + i)?.textContent || '';
+  const tags = document.getElementById('tags-' + i)?.textContent || '';
+  navigator.clipboard.writeText(caption + '\n\n' + tags).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = '¡Copiado!';
+    setTimeout(() => btn.textContent = orig, 1500);
+  });
+}
+</script>
